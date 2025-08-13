@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark">
+  <title>Your Name – Portfolio</title>
+  <style>
+    /* ====== Design Tokens ====== */
+    :root {
+      --bg: #0b0c10;
+      --bg-soft: #11131a;
+      --surface: #151823;
+      --text: #e7e9ee;
+      --muted: #a9afbf;
+      --accent: #7c5cff;
+      --accent-2: #2bd1ff;
+      --ring: 0 0 0 3px rgba(124, 92, 255, .25);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+      --container: 1120px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f7f8fc;
+        --bg-soft: #ffffff;
+        --surface: #ffffff;
+        --text: #141824;
+        --muted: #5c6170;
+        --shadow: 0 10px 24px rgba(20, 24, 36, .08);
+      }
+    }
+
+    /* ====== Global ====== */
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(124, 92, 255, .18), transparent 60%), radial-gradient(1200px 600px at 110% 10%, rgba(43, 209, 255, .18), transparent 60%), var(--bg);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      border-radius: var(--radius)
+    }
+
+    section {
+      padding: 72px 20px
+    }
+
+    .container {
+      max-width: var(--container);
+      margin-inline: auto
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .4rem .8rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: white;
+      font-weight: 600;
+      letter-spacing: .2px;
+      box-shadow: var(--shadow)
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      transition: transform .2s ease, box-shadow .2s ease;
+      box-shadow: var(--shadow)
+    }
+
+    .btn:hover {
+      transform: translateY(-2px)
+    }
+
+    .btn.ghost {
+      background: transparent;
+      outline: 1px solid color-mix(in oklab, var(--text) 16%, transparent);
+      color: var(--text)
+    }
+
+    /* ====== Header / Nav ====== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: saturate(120%) blur(8px);
+      background: color-mix(in oklab, var(--bg) 70%, transparent);
+      border-bottom: 1px solid color-mix(in oklab, var(--text) 12%, transparent)
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      max-width: var(--container);
+      margin: auto
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: conic-gradient(from 180deg at 50% 50%, var(--accent), var(--accent-2), var(--accent));
+      box-shadow: var(--shadow)
+    }
+
+    nav ul {
+      display: flex;
+      gap: 14px;
+      list-style: none;
+      padding: 0;
+      margin: 0
+    }
+
+    nav a {
+      padding: 10px 12px;
+      border-radius: 10px
+    }
+
+    nav a:hover {
+      background: color-mix(in oklab, var(--text) 10%, transparent)
+    }
+
+    /* ====== Hero ====== */
+    .hero {
+      padding-top: 84px
+    }
+
+    .hero .grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 32px
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, color-mix(in oklab, var(--surface) 60%, transparent), transparent);
+      padding: 26px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid color-mix(in oklab, var(--text) 10%, transparent)
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.1;
+      margin: 12px 0 8px
+    }
+
+    .subtitle {
+      font-size: clamp(16px, 2.2vw, 20px);
+      color: var(--muted)
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px
+    }
+
+    .profile {
+      aspect-ratio: 1;
+      border-radius: 24px;
+      background: radial-gradient(120% 120% at 80% 20%, rgba(43, 209, 255, .25), transparent 60%), radial-gradient(120% 120% at 10% 100%, rgba(124, 92, 255, .25), transparent 60%), color-mix(in oklab, var(--surface) 70%, transparent);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+      border: 1px solid color-mix(in oklab, var(--text) 10%, transparent)
+    }
+
+    .profile .avatar {
+      width: 58%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 60% 40%, #fff, #bbb);
+      box-shadow: inset 0 0 0 6px color-mix(in oklab, var(--bg) 40%, transparent)
+    }
+
+    /* ====== About ====== */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px
+    }
+
+    .card {
+      background: var(--bg-soft);
+      border: 1px solid color-mix(in oklab, var(--text) 10%, transparent);
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow)
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px
+    }
+
+    .kpi {
+      padding: 16px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, color-mix(in oklab, var(--surface) 50%, transparent), transparent);
+      text-align: center;
+      border: 1px solid color-mix(in oklab, var(--text) 10%, transparent)
+    }
+
+    .kpi b {
+      font-size: 22px;
+      display: block
+    }
+
+    /* ====== Skills ====== */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: color-mix(in oklab, var(--text) 12%, transparent);
+      border: 1px solid color-mix(in oklab, var(--text) 16%, transparent)
+    }
+
+    /* ====== Projects ====== */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px
+    }
+
+    .project {
+      grid-column: span 6;
+      display: grid;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid color-mix(in oklab, var(--text) 10%, transparent);
+      border-radius: 20px;
+      background: linear-gradient(180deg, color-mix(in oklab, var(--surface) 50%, transparent), transparent);
+      box-shadow: var(--shadow)
+    }
+
+    .project .thumb {
+      aspect-ratio: 16/10;
+      border-radius: 14px;
+      background: repeating-linear-gradient(45deg, color-mix(in oklab, var(--accent) 35%, transparent), color-mix(in oklab, var(--accent) 35%, transparent) 12px, color-mix(in oklab, var(--accent-2) 35%, transparent) 12px, color-mix(in oklab, var(--accent-2) 35%, transparent) 24px)
+    }
+
+    .project h3 {
+      margin: 0
+    }
+
+    .project .meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    /* ====== Timeline ====== */
+    .timeline {
+      position: relative;
+      margin-left: 6px
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 4px;
+      bottom: 4px;
+      width: 2px;
+      background: color-mix(in oklab, var(--text) 16%, transparent)
+    }
+
+    .item {
+      position: relative;
+      margin-left: 22px;
+      padding: 12px 14px;
+      border-left: 2px solid transparent
+    }
+
+    .item::before {
+      content: "";
+      position: absolute;
+      left: -22px;
+      top: 16px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 30%, transparent)
+    }
+
+    .item b {
+      display: block
+    }
+
+    /* ====== Contact ====== */
+    .contact-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px
+    }
+
+    .contact-card a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      border-radius: 14px;
+      outline: 1px solid color-mix(in oklab, var(--text) 12%, transparent)
+    }
+
+    .contact-card a:hover {
+      outline-color: color-mix(in oklab, var(--accent) 50%, transparent)
+    }
+
+    /* ====== Footer ====== */
+    footer {
+      padding: 48px 20px;
+      border-top: 1px solid color-mix(in oklab, var(--text) 12%, transparent);
+      background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--surface) 60%, transparent))
+    }
+
+    .foot {
+      max-width: var(--container);
+      margin: auto;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      color: var(--muted)
+    }
+
+    /* ====== Responsive ====== */
+    @media (max-width: 900px) {
+      .hero .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about {
+        grid-template-columns: 1fr
+      }
+
+      .projects .project {
+        grid-column: span 12
+      }
+
+      .contact-card {
+        grid-template-columns: 1fr
+      }
+    }
+
+    /* Accessibility prefers reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      .btn {
+        transition: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ====== Top Nav ====== -->
+  <header>
+    <div class="nav">
+      <div class="brand"><span class="logo" aria-hidden="true"></span> <span>Bholendra Mani Tripathi</span></div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ====== Hero ====== -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="grid">
+        <div class="hero-card">
+          <span class="pill" aria-label="role">Open to opportunities</span>
+          <h1>Hi, I’m <span
+              style="background:linear-gradient(90deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent">B.M.Tripathi</span>
+          </h1>
+          <p class="subtitle">A <b>Front‑End / Full‑Stack Developer</b> crafting fast, accessible web experiences. I
+            love clean UI, meaningful DX, and pixel‑perfect details.</p>
+          <div class="hero-cta">
+            <a class="btn" href="#projects">See my work</a>
+            <a class="btn ghost" href="#" onclick="downloadPortfolioPDF()">Download résumé</a>
+
+          </div>
+        </div>
+        <div class="profile" aria-hidden="true">
+          <div class="avatar"><img src="./me.jpg" alt="" style="border-radius: 10%;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== About ====== -->
+  <section id="about">
+    <div class="container about">
+      <div class="card">
+        <h2>About</h2>
+        <p>I’m a web developer. I focus on building delightful products with semantic HTML, modern CSS,
+          and progressive enhancement. I value clarity, performance, and inclusive design.</p>
+        <div class="kpis" role="list" aria-label="highlights">
+          <div class="kpi" role="listitem"><b>2+ yrs</b>Experience</div>
+          <div class="kpi" role="listitem"><b>5+</b>Projects</div>
+        </div>
+      </div>
+      <div class="card">
+        <h2 id="skills">Skills</h2>
+        <div class="chips" aria-label="skills">
+          <span class="chip">HTML5</span>
+          <span class="chip">CSS3 / Flexbox / Grid</span>
+          <span class="chip">Responsive Design</span>
+          <span class="chip">Accessibility (a11y)</span>
+          <span class="chip">Tailwind‑style utilities</span>
+          <span class="chip">Bootstrap</span>
+          <span class="chip">Git & GitHub</span>
+          <span class="chip">Figma → Code</span>
+          <span class="chip">Basic SEO</span>
+          <span class="chip">React Js</span>
+          <span class="chip">NodeJs & Express Js</span>
+          <span class="chip">MongoDB & SQL</span>
+          <span class="chip">NextJs</span>
+          <span class="chip">Java</span>
+          <span class="chip">Python</span>
+          <span class="chip">DSA C++</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Projects ====== -->
+  <section id="projects">
+    <div class="container">
+      <h2>Featured Projects</h2>
+      <p class="subtitle">A few things I’ve designed and built recently.</p>
+      <div class="projects">
+        <article class="project" aria-labelledby="p1-title">
+          <div class="thumb" role="img" aria-label="Project preview graphic"><img
+              src="./Screenshot 2025-08-13 232618.png" alt="" style="height: 100%;"></div>
+          <div class="meta">
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+            <span class="chip">Responsive</span>
+          </div>
+          <h3 id="p1-title">Project One</h3>
+          <p>Short one‑liner about the project impact. What problem did it solve? What was your role?</p>
+          <p>
+            <a class="btn" href="https://lab-blond-ten.vercel.app/" aria-label="Open live demo of Project One">Live
+              Demo</a>
+            <!-- <a class="btn ghost" href="#" aria-label="Open source code for Project One">Source</a> -->
+          </p>
+        </article>
+        <article class="project" aria-labelledby="p2-title">
+          <div class="thumb" role="img" aria-label="Project preview graphic"><img
+              src="./Screenshot 2025-08-13 232401.png" alt="" height="100%"></div>
+          <div class="meta">
+            <span class="chip">UI</span>
+            <span class="chip">Animations</span>
+            <span class="chip">Performance</span>
+          </div>
+          <h3 id="p2-title">Project Two</h3>
+          <p>A crisp description focusing on outcomes and what you learned. Link to a live demo and repo.</p>
+          <p>
+            <a class="btn" href="https://iitdh.ac.in/~rajesh/">Live Demo</a>
+            <!-- <a class="btn ghost" href="#">Source</a> -->
+          </p>
+        </article>
+        <!-- <article class="project" aria-labelledby="p3-title" style="grid-column: span 12">
+          <div class="thumb" role="img" aria-label="Project preview graphic"></div>
+          <div class="meta">
+            <span class="chip">Design Systems</span>
+            <span class="chip">Accessibility</span>
+          </div>
+          <h3 id="p3-title">Project Three</h3>
+          <p>Longer case‑study style highlight. Explain constraints, decisions, and measurable results.</p>
+          <p>
+            <a class="btn" href="#">Case Study</a>
+          </p>
+        </article> -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Experience ====== -->
+  <section id="experience">
+    <div class="container">
+      <h2>Experience</h2>
+      <div class="card timeline" aria-label="work timeline">
+        <div class="item">
+          <b>Front‑End Engineer · WellClass (StartUp Company)</b>
+          <small>May-July 2023 Delhi</small>
+          <p>Led the rebuild of the marketing site with semantic HTML/CSS, improving Core Web Vitals and conversion
+            rate.</p>
+        </div>
+        <div class="item">
+          <b>Web Developer · StartCoding</b>
+          <small>May 2024 – Oct 2024 · Remote</small>
+          <p>Worked as full stack developer mainly ReactJs developer. </p>
+        </div>
+        <div class="item">
+          <b>Intern · IIT Dharwad</b>
+          <small>May 2025 – Jul 2025</small>
+          <p>Prototyped responsive layouts for many Portfolio website and also made websites for Department</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>Education</h3>
+        <p><b>B.tech in Computer Science</b> — IIT Dharwad (2022–Present)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Contact ====== -->
+  <section id="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <p class="subtitle">Got an opportunity or idea? Let’s talk.</p>
+      <div class="card contact-card">
+        <a href="mailto:bholendramani123@gmail.com" aria-label="Send email">✉️ Email</a>
+        <a href="#" target="_blank" rel="noreferrer" aria-label="Open LinkedIn">Call me: +91
+          9580178931</a>
+        <a href="https://github.com/bmtripathi" target="_blank" rel="noreferrer" aria-label="Open GitHub">💻 GitHub</a>
+        <a href="#home" aria-label="Back to top">⬆️ Back to top</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <div class="foot">
+      <div>© <span id="year">2025</span> B.M.Tripathi</div>
+    </div>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    function downloadPortfolioPDF() {
+      const element = document.body; // capture entire page
+      const opt = {
+        margin: 0,
+        filename: 'portfolio.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+      };
+      html2pdf().set(opt).from(element).save();
+    }
+  </script>
+
+
+</body>
+
+</html>
